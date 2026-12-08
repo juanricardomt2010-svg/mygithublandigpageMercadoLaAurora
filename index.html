@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Municipal La Aurora — 48 Comercios y Servicios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <header class="hero">
+    <span class="hero-badge">📍 ABIERTO TODOS LOS DÍAS • 20 CATEGORÍAS • 48 COMERCIOS</span>
+    <h1>Mercado Municipal La Aurora</h1>
+    <p>Tradición, frescura y atención directa de nuestros comerciantes en Ciudad Nezahualcóyotl.</p>
+    <div class="buscador-contenedor">
+      <input type="text" id="buscador" placeholder="🔍 Busca comercio, producto o comerciante (ej. abarrotes, pollo, Don José)...">
+    </div>
+  </header>
+
+  <!-- FILTROS -->
+  <nav class="filtros">
+    <button class="btn-filtro activo" onclick="filtrar('todos', this)">Todos (48)</button>
+    <button class="btn-filtro" onclick="filtrar('alimentos', this)">🍎 Alimentos y Bebidas (27)</button>
+    <button class="btn-filtro" onclick="filtrar('comercio', this)">🛍️ Tiendas y Hogar (12)</button>
+    <button class="btn-filtro" onclick="filtrar('servicios', this)">🛠️ Salud y Servicios (9)</button>
+  </nav>
+
+  <main class="contenedor">
+
+    <!-- VÍDEO DE INTRODUCCIÓN -->
+    <section class="seccion-video">
+      <h2 class="seccion-titulo">🎥 Vídeo de Introducción — Mercado La Aurora, Neza</h2>
+      <p>Conoce nuestras instalaciones, pasillos y los 48 comercios que dan vida a nuestro mercado.</p>
+      <div class="video-wrapper">
+        <iframe src="https://www.tiktok.com/embed/v2/7297320283084639494" width="325" height="580" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- CARRUSEL DE CATEGORÍAS (20 FOTOS EXCLUSIVAS) -->
+    <section class="carrusel-seccion">
+      <h2 class="seccion-titulo">📸 Productos Destacados de Nuestros Comercios</h2>
+      <div class="carrusel-contenedor" id="carrusel-box">
+        <button class="btn-carrusel btn-prev" onclick="moverCarrusel(-1)" aria-label="Anterior">❮</button>
+        <div class="carrusel-pista" id="carrusel-pista"></div>
+        <button class="btn-carrusel btn-next" onclick="moverCarrusel(1)" aria-label="Siguiente">❯</button>
+      </div>
+    </section>
+
+    <!-- DIRECTORIO COMPLETO (48 LOCALES CON FOTOS ÚNICAS) -->
+    <h2 class="seccion-titulo">🏪 Directorio Completo de Comercios (48 Locales)</h2>
+    <div id="directorio-completo"></div>
+
+    <!-- MAPA Y CONTACTO GENERAL -->
+    <section class="seccion-ubicacion-contacto">
+      <div class="mapa-box">
+        <h2 class="seccion-titulo" style="text-align: left;">🗺️ Ubicación del Mercado</h2>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3763.368816902025!2d-99.014834!3d19.396472!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1e2d3b2b6b3a7%3A0x8c8a2c8a2c8a2c8a!2sCiudad%20Nezahualc%C3%B3yotl%2C%20M%C3%A9x.!5e0!3m2!1ses-419!2smx!4v1700000000000" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+
+      <div>
+        <h2 class="seccion-titulo" style="text-align: left;">📞 Contacto y Horarios</h2>
+        <ul class="contacto-lista">
+          <li><span class="icono-contacto">📍</span><div><strong>Ubicación:</strong><br>Col. La Aurora, Ciudad Nezahualcóyotl, Estado de México.</div></li>
+          <li><span class="icono-contacto">🕒</span><div><strong>Horarios:</strong><br>Lun a Sáb: 7:00 AM – 7:00 PM | Dom: 7:30 AM – 5:00 PM</div></li>
+          <li><span class="icono-contacto">☎️</span><div><strong>Teléfono:</strong><br>(55) 1234-5678</div></li>
+          <li><span class="icono-contacto">✉️</span><div><strong>Correo:</strong><br>contacto@mercadolaaurora.com</div></li>
+        </ul>
+
+        <div class="caja-mensajes-auto">
+          <label for="mensaje-select">💬 Enviar mensaje automático por WhatsApp:</label>
+          <select id="mensaje-select">
+            <option value="Hola, me gustaría información general sobre el Mercado Municipal La Aurora.">Información general del mercado</option>
+            <option value="Hola, deseo hacer un pedido anticipado en uno de los 48 comercios.">Hacer un pedido anticipado</option>
+            <option value="Hola, quisiera confirmar los horarios de atención de hoy.">Confirmar horarios de hoy</option>
+          </select>
+          <button class="btn-whatsapp-accion" onclick="enviarWhatsAppAutomatico()">📱 Enviar Mensaje por WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button class="btn-arriba" id="btnArriba" onclick="volverArriba()">↑</button>
+  <button class="btn-flotante-wa" onclick="abrirWhatsAppDirecto()">💬</button>
+
+  <footer>
+    <p>Mercado Municipal La Aurora — 48 Comercios al Servicio de tu Familia</p>
+  </footer>
+
+  <script src="datos.js"></script>
+  <script>
+    const NUMERO_WHATSAPP = "525512345678";
+    const directorio = document.getElementById("directorio-completo");
+    const pista = document.getElementById("carrusel-pista");
+
+    const categoriasMap = new Map();
+    Object.entries(LOCALES_MERCADO).forEach(([id, local]) => {
+      if (!categoriasMap.has(local.cat)) {
+        categoriasMap.set(local.cat, {
+          nombre: local.cat,
+          grupo: local.grupo,
+          icono: local.icono,
+          color: local.color,
+          items: []
+        });
+      }
+      categoriasMap.get(local.cat).items.push({ id, ...local });
+    });
+
+    categoriasMap.forEach((catObj) => {
+      const primero = catObj.items[0];
+      const imgCarrusel = CARRUSEL_CATEGORIAS[catObj.nombre];
+
+      pista.innerHTML += `
+        <div class="carrusel-slide">
+          <img src="${imgCarrusel}" alt="${catObj.nombre}">
+          <div class="carrusel-texto">
+            <div>
+              <h3>${catObj.icono} ${catObj.nombre} (${catObj.items.length} ${catObj.items.length === 1 ? 'comercio' : 'comercios'})</h3>
+              <p>${primero.desc}</p>
+            </div>
+            <a href="local.html?id=${primero.id}" class="btn-ir-puesto">Ver Comercio →</a>
+          </div>
+        </div>
+      `;
+
+      const tarjetasHTML = catObj.items.map(item => `
+        <a href="local.html?id=${item.id}" class="tarjeta-local" style="--acento: ${item.color};">
+          <div>
+            <img src="${item.gal[0]}" alt="${item.nombre}" class="tarjeta-img" loading="lazy">
+            <h4>${item.nombre}</h4>
+            <p class="comerciante-tag">👤 ${item.dueno}</p>
+            <p class="desc-corta">${item.desc}</p>
+          </div>
+          <div class="tarjeta-pie">
+            <span>📍 ${item.ubicacion}</span>
+            <span class="ver-mas">Entrar →</span>
+          </div>
+        </a>
+      `).join("");
+
+      directorio.innerHTML += `
+        <section class="bloque-categoria" data-grupo="${catObj.grupo}" style="--color-cat: ${catObj.color};">
+          <div class="cabecera-categoria">
+            <h3>${catObj.icono} ${catObj.nombre}</h3>
+            <span class="badge-cantidad">${catObj.items.length} ${catObj.items.length === 1 ? 'comercio' : 'comercios'}</span>
+          </div>
+          <div class="grid-locales">${tarjetasHTML}</div>
+        </section>
+      `;
+    });
+
+    let slideActual = 0;
+    const totalSlides = categoriasMap.size;
+    function moverCarrusel(dir) {
+      slideActual = (slideActual + dir + totalSlides) % totalSlides;
+      pista.style.transform = `translateX(-${slideActual * 100}%)`;
+    }
+    setInterval(() => moverCarrusel(1), 4500);
+
+    const buscador = document.getElementById("buscador");
+    buscador.addEventListener("input", (e) => {
+      const txt = e.target.value.toLowerCase();
+      document.querySelectorAll(".bloque-categoria").forEach(bloque => {
+        let visibles = 0;
+        bloque.querySelectorAll(".tarjeta-local").forEach(card => {
+          const coincide = card.textContent.toLowerCase().includes(txt);
+          card.style.display = coincide ? "flex" : "none";
+          if (coincide) visibles++;
+        });
+        bloque.style.display = visibles > 0 ? "block" : "none";
+      });
+    });
+
+    function filtrar(grupo, boton) {
+      document.querySelectorAll(".btn-filtro").forEach(b => b.classList.remove("activo"));
+      boton.classList.add("activo");
+      buscador.value = "";
+      document.querySelectorAll(".bloque-categoria").forEach(bloque => {
+        bloque.querySelectorAll(".tarjeta-local").forEach(c => c.style.display = "flex");
+        bloque.style.display = (grupo === "todos" || bloque.dataset.grupo === grupo) ? "block" : "none";
+      });
+    }
+
+    function abrirWhatsAppDirecto() {
+      window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent("Hola, busco información sobre los comercios del Mercado Municipal La Aurora.")}`, "_blank");
+    }
+    function enviarWhatsAppAutomatico() {
+      const msg = document.getElementById("mensaje-select").value;
+      window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    const btnArriba = document.getElementById("btnArriba");
+    window.addEventListener("scroll", () => { btnArriba.style.display = window.scrollY > 350 ? "block" : "none"; });
+    function volverArriba() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+  </script>
+</body>
+</html>

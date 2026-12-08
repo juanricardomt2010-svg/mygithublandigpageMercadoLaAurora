@@ -1,0 +1,245 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f6f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+.barra-superior {
+  background: #1b5e20;
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn-volver {
+  color: white;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.btn-volver:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.marca-mercado {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.contenedor-local {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.tarjeta-detalle {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  border-top: 8px solid #2e7d32;
+}
+
+.cabecera-local {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 25px;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #eee;
+}
+
+.foto-principal {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.etiqueta-categoria {
+  display: inline-block;
+  color: white;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.info-principal h1 {
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.dato-local {
+  font-size: 0.98rem;
+  color: #444;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.descripcion-detalle {
+  margin-top: 14px;
+  color: #555;
+  font-size: 1.05rem;
+}
+
+/* GALERÍA DE IMÁGENES DEL PUESTO */
+.seccion-galeria, .seccion-productos, .seccion-contacto-local {
+  margin-bottom: 32px;
+}
+
+.seccion-galeria h2, .seccion-productos h2, .seccion-contacto-local h2 {
+  font-size: 1.4rem;
+  color: #1b5e20;
+  margin-bottom: 15px;
+}
+
+.grid-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.img-galeria {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.img-galeria:hover {
+  transform: scale(1.03);
+  border-color: #2e7d32;
+}
+
+/* PRODUCTOS */
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.item-producto {
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+/* FORMAS DE CONTACTO */
+.grid-contacto-local {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.card-contacto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #222;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-contacto:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
+}
+
+.card-contacto.wa { border-left: 5px solid #25d366; background: #e8f8ee; }
+.card-contacto.tel { border-left: 5px solid #1976d2; background: #e3f2fd; }
+.card-contacto.mail { border-left: 5px solid #f57c00; background: #fff3e0; }
+.card-contacto.ubi { border-left: 5px solid #2e7d32; background: #e8f5e9; }
+
+.icono-c {
+  font-size: 1.6rem;
+}
+
+.card-contacto p {
+  font-size: 0.88rem;
+  color: #444;
+  word-break: break-word;
+}
+
+.caja-pedido {
+  background: #f1f8e9;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #c5e1a5;
+}
+
+.caja-pedido label {
+  display: block;
+  font-weight: bold;
+  color: #1b5e20;
+  margin-bottom: 10px;
+}
+
+.form-pedido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.form-pedido input {
+  flex: 1;
+  min-width: 240px;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.btn-wa-local {
+  background: #25d366;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-wa-local:hover {
+  background: #1ebe5d;
+}
+
+footer {
+  background: #1b5e20;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 50px;
+}

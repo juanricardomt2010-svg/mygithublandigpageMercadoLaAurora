@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Comercio — Mercado Municipal La Aurora</title>
+  <link rel="stylesheet" href="local.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <nav class="barra-superior">
+    <a href="index.html" class="btn-volver">← Volver al Directorio del Mercado</a>
+    <span class="marca-mercado">🏪 Mercado Municipal La Aurora</span>
+  </nav>
+
+  <!-- CONTENIDO DEL LOCAL -->
+  <main class="contenedor-local">
+    <div class="tarjeta-detalle" id="tarjeta-detalle">
+      
+      <!-- CABECERA CON FOTO PRINCIPAL E INFO -->
+      <div class="cabecera-local">
+        <img id="local-img" src="" alt="Foto principal del puesto" class="foto-principal">
+        <div class="info-principal">
+          <span class="etiqueta-categoria" id="local-categoria">Categoría</span>
+          <h1 id="local-nombre">Cargando comercio...</h1>
+          <p class="dato-local" id="local-comerciante"></p>
+          <p class="dato-local" id="local-ubicacion"></p>
+          <p class="dato-local" id="local-horario"></p>
+          <p class="descripcion-detalle" id="local-descripcion"></p>
+        </div>
+      </div>
+
+      <!-- GALERÍA DE IMÁGENES INTERNAS DEL PUESTO -->
+      <section class="seccion-galeria">
+        <h2>📸 Galería de Productos y Puesto (haz clic en una foto para ampliarla)</h2>
+        <div class="grid-galeria" id="galeria-fotos"></div>
+      </section>
+
+      <!-- PRODUCTOS Y SERVICIOS DEL PUESTO -->
+      <section class="seccion-productos">
+        <h2>🛒 Productos y Servicios Disponibles</h2>
+        <div class="grid-productos" id="lista-productos"></div>
+      </section>
+
+      <!-- FORMAS DE CONTACTO DIRECTAS DEL LOCAL -->
+      <section class="seccion-contacto-local">
+        <h2>📞 Formas de Contacto del Comercio</h2>
+        <div class="grid-contacto-local">
+          <a id="btn-wa-directo" href="#" target="_blank" class="card-contacto wa">
+            <span class="icono-c">💬</span>
+            <div>
+              <strong>WhatsApp Directo</strong>
+              <p id="txt-wa">+52 55 1234 5678</p>
+            </div>
+          </a>
+
+          <a id="btn-llamar" href="#" class="card-contacto tel">
+            <span class="icono-c">☎️</span>
+            <div>
+              <strong>Llamada Telefónica</strong>
+              <p id="txt-tel">(55) 1234-5678</p>
+            </div>
+          </a>
+
+          <a id="btn-correo" href="#" class="card-contacto mail">
+            <span class="icono-c">✉️</span>
+            <div>
+              <strong>Correo Electrónico</strong>
+              <p id="txt-correo">contacto@mercadolaaurora.com</p>
+            </div>
+          </a>
+
+          <div class="card-contacto ubi">
+            <span class="icono-c">📍</span>
+            <div>
+              <strong>Ubicación en el Mercado</strong>
+              <p id="txt-ubi-card">Pasillo 1, Local #01</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENSAJE PERSONALIZADO POR WHATSAPP -->
+        <div class="caja-pedido">
+          <label for="input-pedido">✍️ Escribe tu pedido o consulta para enviar por WhatsApp:</label>
+          <div class="form-pedido">
+            <input type="text" id="input-pedido" placeholder="Ej. Hola, ¿tienes disponible para pasar a recoger hoy?">
+            <button class="btn-wa-local" onclick="enviarPedidoLocal()">Enviar Mensaje</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Mercado Municipal La Aurora — 48 Comercios al Servicio de tu Familia</p>
+  </footer>
+
+  <!-- CARGA DE DATOS Y LÓGICA DEL LOCAL -->
+  <script src="datos.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id") || "ab1";
+    const local = LOCALES_MERCADO[id] || LOCALES_MERCADO.ab1;
+
+    document.title = `${local.nombre} — Mercado Municipal La Aurora`;
+    document.getElementById("tarjeta-detalle").style.borderTopColor = local.color;
+    document.getElementById("local-img").src = local.gal[0];
+    document.getElementById("local-img").alt = local.nombre;
+
+    const badgeCat = document.getElementById("local-categoria");
+    badgeCat.textContent = local.cat;
+    badgeCat.style.backgroundColor = local.color;
+
+    document.getElementById("local-nombre").textContent = local.nombre;
+    document.getElementById("local-comerciante").textContent = `👤 Comerciante: ${local.dueno}`;
+    document.getElementById("local-ubicacion").textContent = `📍 Ubicación: ${local.ubicacion}`;
+    document.getElementById("local-horario").textContent = `🕒 Horario: ${local.horario}`;
+    document.getElementById("local-descripcion").textContent = local.desc;
+
+    // Galería interactiva
+    const galeriaCont = document.getElementById("galeria-fotos");
+    local.gal.forEach((url, index) => {
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = `${local.nombre} foto ${index + 1}`;
+      img.className = "img-galeria";
+      img.onclick = () => { document.getElementById("local-img").src = url; };
+      galeriaCont.appendChild(img);
+    });
+
+    // Lista de productos
+    const contenedorProd = document.getElementById("lista-productos");
+    local.productos.forEach(prod => {
+      const div = document.createElement("div");
+      div.className = "item-producto";
+      div.innerHTML = `<span>✅ ${prod}</span>`;
+      contenedorProd.appendChild(div);
+    });
+
+    // Formas de contacto
+    const waMensaje = encodeURIComponent(`Hola ${local.dueno}, vi su puesto "${local.nombre}" (${local.ubicacion}) en el Mercado La Aurora y me gustaría más información.`);
+    document.getElementById("btn-wa-directo").href = `https://wa.me/52${local.tel}?text=${waMensaje}`;
+    document.getElementById("txt-wa").textContent = `+52 ${local.tel.replace(/(\d{2})(\d{4})(\d{4})/, "$1 $2 $3")}`;
+
+    document.getElementById("btn-llamar").href = `tel:+52${local.tel}`;
+    document.getElementById("txt-tel").textContent = `(${local.tel.slice(0, 2)}) ${local.tel.slice(2, 6)}-${local.tel.slice(6)}`;
+
+    document.getElementById("btn-correo").href = `mailto:${local.correo}?subject=Consulta%20${encodeURIComponent(local.nombre)}`;
+    document.getElementById("txt-correo").textContent = local.correo;
+    document.getElementById("txt-ubi-card").textContent = local.ubicacion;
+
+    function enviarPedidoLocal() {
+      const textoExtra = document.getElementById("input-pedido").value.trim();
+      const mensaje = textoExtra
+        ? `Hola ${local.dueno} (${local.nombre} - ${local.ubicacion}): ${textoExtra}`
+        : `Hola ${local.dueno}, vi su comercio "${local.nombre}" en el Mercado La Aurora y me gustaría hacer un pedido.`;
+      window.open(`https://wa.me/52${local.tel}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+  </script>
+</body>
+</html>
